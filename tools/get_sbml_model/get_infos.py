@@ -1,6 +1,6 @@
 from argparse import ArgumentParser
 from libsbml import readSBMLFromFile
-from requests import RequestException, get as r_get
+from requests import RequestException, get as r_get, post as r_post
 
 
 def get_biomass_rxn(sbml_doc):
@@ -50,18 +50,22 @@ def args():
     return params
 
 
-def get_organism_from_bigg_model(model_id):
-    """Try to retrieve organism info from BiGG Models for a given model ID."""
-    url = f"http://bigg.ucsd.edu/api/v2/models/{model_id}"
+BIGG_API_URL = "https://bigg.bio/api/v3/objects"
+
+
+def get_bigg_model_info(model_id):
+    """Try to retrieve model info (organism, taxon ID) from BiGG Models for a given model ID."""
     try:
-        response = r_get(url)
+        response = r_post(
+            BIGG_API_URL,
+            json={"type": "model", "id": model_id},
+            timeout=30,
+        )
         if response.status_code == 200:
-            data = response.json()
-            organism = data.get("organism")
-            return organism
+            return response.json().get("object", {})
     except Exception as e:
         print(f"Error querying BiGG: {e}")
-    return -1
+    return {}
 
 
 def get_taxonid(organism_name: str) -> str:
@@ -88,11 +92,15 @@ def get_taxon_id(input_name: str) -> str:
     print(f"Trying input: {input_name}")
 
     # Try resolving as a BiGG model
-    organism = get_organism_from_bigg_model(input_name)
+    info = get_bigg_model_info(input_name)
+    if info.get("taxon_id"):
+        print(f"Model '{input_name}' maps to taxon ID: {info['taxon_id']}")
+        return str(info["taxon_id"])
+    organism = info.get("organism")
     if organism:
         print(f"Model '{input_name}' maps to organism: {organism}")
         taxon_id = get_taxonid(organism)
-        if taxon_id:
+        if taxon_id != -1:
             return taxon_id
 
     # If not a model, try directly as an organism name
