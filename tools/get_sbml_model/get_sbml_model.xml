@@ -1,4 +1,4 @@
-<tool id="get_sbml_model" name="Pick SBML Model" version="0.4.2" profile="21.09" license="MIT">
+<tool id="get_sbml_model" name="Pick SBML Model" version="0.5.0" profile="21.09" license="MIT">
     <description>Get an SBML model (BiGG)</description>
     <requirements>
         <requirement type="package" version="8.22.0">curl</requirement>
@@ -9,7 +9,7 @@
     <command detect_errors="exit_code"><![CDATA[
         #if str($cond_src.from_src) == 'from_bigg'
             set -o pipefail &&
-            curl -fLsS --retry 3 'https://bigg.ucsd.edu/static/models/${cond_src.hostid}.xml.gz' | gunzip > '$model' &&
+            curl -fLsS --retry 3 'https://bigg.bio/static/models/models/${cond_src.hostid}.biggr.sbml.gz' | gunzip > '$model' &&
         #else
             #set model=$cond_src.input_file
         #end if
@@ -48,63 +48,199 @@
                 </section>
             </when>
             <when value="from_bigg">
-                <param name="hostid" type="select" label="Strain">
+                <param name="hostid" type="select" label="Strain" help="Models available on BiGG (https://bigg.bio); pan-genome collections (LactoPanGEM, Ecoli_panGEMs) are not listed">
                     <!-- Be careful, the text name is used for the hostname variable -->
+                    <option value="iPKB_GCF_902374605_1">Clostridiaceae (organism not specified) (iPKB_GCF_902374605_1)</option>
+                    <option value="iPKB_GCF_001406695_1">[Clostridium] innocuum (iPKB_GCF_001406695_1)</option>
+                    <option value="iPKB_GCF_002221705_2">[Clostridium] innocuum (iPKB_GCF_002221705_2)</option>
+                    <option value="iPKB_GCF_002814255_1">[Clostridium] innocuum (iPKB_GCF_002814255_1)</option>
+                    <option value="iPKB_GCF_003149285_1">[Clostridium] innocuum (iPKB_GCF_003149285_1)</option>
+                    <option value="iPKB_GCF_003459885_1">[Clostridium] innocuum (iPKB_GCF_003459885_1)</option>
+                    <option value="iPKB_GCF_009696405_1">[Clostridium] innocuum (iPKB_GCF_009696405_1)</option>
+                    <option value="iPKB_GCF_009874055_1">[Clostridium] innocuum (iPKB_GCF_009874055_1)</option>
+                    <option value="iPKB_GCF_009874095_1">[Clostridium] innocuum (iPKB_GCF_009874095_1)</option>
+                    <option value="iPKB_GCF_009874135_1">[Clostridium] innocuum (iPKB_GCF_009874135_1)</option>
+                    <option value="iPKB_GCF_009874145_1">[Clostridium] innocuum (iPKB_GCF_009874145_1)</option>
+                    <option value="iPKB_GCF_009874155_1">[Clostridium] innocuum (iPKB_GCF_009874155_1)</option>
+                    <option value="iPKB_GCF_009874195_1">[Clostridium] innocuum (iPKB_GCF_009874195_1)</option>
+                    <option value="iPKB_GCF_009874205_1">[Clostridium] innocuum (iPKB_GCF_009874205_1)</option>
+                    <option value="iPKB_GCF_009876345_1">[Clostridium] innocuum (iPKB_GCF_009876345_1)</option>
+                    <option value="iPKB_GCF_009876375_1">[Clostridium] innocuum (iPKB_GCF_009876375_1)</option>
+                    <option value="iPKB_GCF_009876385_1">[Clostridium] innocuum (iPKB_GCF_009876385_1)</option>
+                    <option value="iPKB_GCF_009876415_1">[Clostridium] innocuum (iPKB_GCF_009876415_1)</option>
+                    <option value="iPKB_GCF_009876425_1">[Clostridium] innocuum (iPKB_GCF_009876425_1)</option>
+                    <option value="iPKB_GCF_012271835_1">[Clostridium] innocuum (iPKB_GCF_012271835_1)</option>
+                    <option value="iPKB_GCF_012317185_1">[Clostridium] innocuum (iPKB_GCF_012317185_1)</option>
+                    <option value="iPKB_GCF_015550705_1">[Clostridium] innocuum (iPKB_GCF_015550705_1)</option>
+                    <option value="iPKB_GCF_016697325_1">[Clostridium] innocuum (iPKB_GCF_016697325_1)</option>
+                    <option value="iPKB_GCF_018458805_1">[Clostridium] innocuum (iPKB_GCF_018458805_1)</option>
+                    <option value="iPKB_GCF_019125695_1">[Clostridium] innocuum (iPKB_GCF_019125695_1)</option>
+                    <option value="iPKB_GCF_019130895_1">[Clostridium] innocuum (iPKB_GCF_019130895_1)</option>
+                    <option value="iPKB_GCF_019131515_1">[Clostridium] innocuum (iPKB_GCF_019131515_1)</option>
+                    <option value="iPKB_GCF_020709235_1">[Clostridium] innocuum (iPKB_GCF_020709235_1)</option>
+                    <option value="iPKB_GCF_020709245_1">[Clostridium] innocuum (iPKB_GCF_020709245_1)</option>
+                    <option value="iPKB_GCF_020709275_1">[Clostridium] innocuum (iPKB_GCF_020709275_1)</option>
+                    <option value="iPKB_GCF_020709285_1">[Clostridium] innocuum (iPKB_GCF_020709285_1)</option>
+                    <option value="iPKB_GCF_020709315_1">[Clostridium] innocuum (iPKB_GCF_020709315_1)</option>
+                    <option value="iPKB_GCF_020709335_1">[Clostridium] innocuum (iPKB_GCF_020709335_1)</option>
+                    <option value="iPKB_GCF_020709385_1">[Clostridium] innocuum (iPKB_GCF_020709385_1)</option>
+                    <option value="iPKB_GCF_020709455_1">[Clostridium] innocuum (iPKB_GCF_020709455_1)</option>
+                    <option value="iPKB_GCF_020709465_1">[Clostridium] innocuum (iPKB_GCF_020709465_1)</option>
+                    <option value="iPKB_GCF_020709535_1">[Clostridium] innocuum (iPKB_GCF_020709535_1)</option>
+                    <option value="iPKB_GCF_022132425_1">[Clostridium] innocuum (iPKB_GCF_022132425_1)</option>
+                    <option value="iPKB_GCF_022693425_1">[Clostridium] innocuum (iPKB_GCF_022693425_1)</option>
+                    <option value="iPKB_GCF_022693435_1">[Clostridium] innocuum (iPKB_GCF_022693435_1)</option>
+                    <option value="iPKB_GCF_022693475_1">[Clostridium] innocuum (iPKB_GCF_022693475_1)</option>
+                    <option value="iPKB_GCF_022693485_1">[Clostridium] innocuum (iPKB_GCF_022693485_1)</option>
+                    <option value="iPKB_GCF_022693525_1">[Clostridium] innocuum (iPKB_GCF_022693525_1)</option>
+                    <option value="iPKB_GCF_022693545_1">[Clostridium] innocuum (iPKB_GCF_022693545_1)</option>
+                    <option value="iPKB_GCF_022693565_1">[Clostridium] innocuum (iPKB_GCF_022693565_1)</option>
+                    <option value="iPKB_GCF_022693575_1">[Clostridium] innocuum (iPKB_GCF_022693575_1)</option>
+                    <option value="iPKB_GCF_022693625_1">[Clostridium] innocuum (iPKB_GCF_022693625_1)</option>
+                    <option value="iPKB_GCF_022845735_1">[Clostridium] innocuum (iPKB_GCF_022845735_1)</option>
+                    <option value="iPKB_GCF_023008265_1">[Clostridium] innocuum (iPKB_GCF_023008265_1)</option>
+                    <option value="iPKB_GCF_027687515_1">[Clostridium] innocuum (iPKB_GCF_027687515_1)</option>
+                    <option value="iPKB_GCF_027691005_1">[Clostridium] innocuum (iPKB_GCF_027691005_1)</option>
+                    <option value="iPKB_GCF_027695885_1">[Clostridium] innocuum (iPKB_GCF_027695885_1)</option>
+                    <option value="iPKB_GCF_039521305_1">[Clostridium] innocuum (iPKB_GCF_039521305_1)</option>
+                    <option value="iPKB_GCF_039832195_1">[Clostridium] innocuum (iPKB_GCF_039832195_1)</option>
+                    <option value="iPKB_GCF_040093915_1">[Clostridium] innocuum (iPKB_GCF_040093915_1)</option>
+                    <option value="iPKB_GCF_041226065_1">[Clostridium] innocuum (iPKB_GCF_041226065_1)</option>
+                    <option value="iPKB_GCF_042847175_1">[Clostridium] innocuum (iPKB_GCF_042847175_1)</option>
+                    <option value="iPKB_GCF_042849295_1">[Clostridium] innocuum (iPKB_GCF_042849295_1)</option>
+                    <option value="iPKB_GCF_051064475_1">[Clostridium] innocuum (iPKB_GCF_051064475_1)</option>
+                    <option value="iPKB_GCF_051065075_1">[Clostridium] innocuum (iPKB_GCF_051065075_1)</option>
+                    <option value="iPKB_GCF_900114575_1">[Clostridium] innocuum (iPKB_GCF_900114575_1)</option>
+                    <option value="iPKB_GCF_900116735_1">[Clostridium] innocuum (iPKB_GCF_900116735_1)</option>
+                    <option value="iPKB_GCF_902166045_1">[Clostridium] innocuum (iPKB_GCF_902166045_1)</option>
+                    <option value="iPKB_GCF_902166105_1">[Clostridium] innocuum (iPKB_GCF_902166105_1)</option>
+                    <option value="iPKB_GCF_902652195_1">[Clostridium] innocuum (iPKB_GCF_902652195_1)</option>
+                    <option value="iPKB_GCF_903181455_1">[Clostridium] innocuum (iPKB_GCF_903181455_1)</option>
+                    <option value="iPKB_GCF_964239495_1">[Clostridium] innocuum (iPKB_GCF_964239495_1)</option>
+                    <option value="iPKB_GCF_964241105_1">[Clostridium] innocuum (iPKB_GCF_964241105_1)</option>
+                    <option value="iPKB_GCF_964242455_1">[Clostridium] innocuum (iPKB_GCF_964242455_1)</option>
+                    <option value="iPKB_GCF_964249795_1">[Clostridium] innocuum (iPKB_GCF_964249795_1)</option>
+                    <option value="iPKB_GCF_964251295_1">[Clostridium] innocuum (iPKB_GCF_964251295_1)</option>
+                    <option value="iPKB_GCF_964252155_1">[Clostridium] innocuum (iPKB_GCF_964252155_1)</option>
+                    <option value="iPKB_GCF_964239715_1">[Clostridium] innocuum 2959 (iPKB_GCF_964239715_1)</option>
+                    <option value="iPKB_GCF_964240515_1">[Clostridium] innocuum 2959 (iPKB_GCF_964240515_1)</option>
+                    <option value="iPKB_GCF_964240785_1">[Clostridium] innocuum 2959 (iPKB_GCF_964240785_1)</option>
+                    <option value="iPKB_GCF_964242285_1">[Clostridium] innocuum 2959 (iPKB_GCF_964242285_1)</option>
+                    <option value="iPKB_GCF_964243945_1">[Clostridium] innocuum 2959 (iPKB_GCF_964243945_1)</option>
+                    <option value="iPKB_GCF_964243965_1">[Clostridium] innocuum 2959 (iPKB_GCF_964243965_1)</option>
+                    <option value="iPKB_GCF_964245125_1">[Clostridium] innocuum 2959 (iPKB_GCF_964245125_1)</option>
+                    <option value="iPKB_GCF_964246075_1">[Clostridium] innocuum 2959 (iPKB_GCF_964246075_1)</option>
+                    <option value="iPKB_GCF_964246095_1">[Clostridium] innocuum 2959 (iPKB_GCF_964246095_1)</option>
+                    <option value="iPKB_GCF_964246375_1">[Clostridium] innocuum 2959 (iPKB_GCF_964246375_1)</option>
+                    <option value="iPKB_GCF_964247825_1">[Clostridium] innocuum 2959 (iPKB_GCF_964247825_1)</option>
+                    <option value="iPKB_GCF_964248195_1">[Clostridium] innocuum 2959 (iPKB_GCF_964248195_1)</option>
+                    <option value="iPKB_GCF_964248465_1">[Clostridium] innocuum 2959 (iPKB_GCF_964248465_1)</option>
+                    <option value="iPKB_GCF_964248735_1">[Clostridium] innocuum 2959 (iPKB_GCF_964248735_1)</option>
+                    <option value="iPKB_GCF_964249425_1">[Clostridium] innocuum 2959 (iPKB_GCF_964249425_1)</option>
+                    <option value="iPKB_GCF_964249565_1">[Clostridium] innocuum 2959 (iPKB_GCF_964249565_1)</option>
+                    <option value="iPKB_GCF_964249895_1">[Clostridium] innocuum 2959 (iPKB_GCF_964249895_1)</option>
+                    <option value="iPKB_GCF_964250005_1">[Clostridium] innocuum 2959 (iPKB_GCF_964250005_1)</option>
+                    <option value="iPKB_GCF_964250425_1">[Clostridium] innocuum 2959 (iPKB_GCF_964250425_1)</option>
+                    <option value="iPKB_GCF_964251365_1">[Clostridium] innocuum 2959 (iPKB_GCF_964251365_1)</option>
+                    <option value="iPKB_GCF_964251825_1">[Clostridium] innocuum 2959 (iPKB_GCF_964251825_1)</option>
+                    <option value="iPKB_GCF_964251955_1">[Clostridium] innocuum 2959 (iPKB_GCF_964251955_1)</option>
+                    <option value="iPKB_GCF_964252455_1">[Clostridium] innocuum 2959 (iPKB_GCF_964252455_1)</option>
+                    <option value="iPKB_GCF_964252475_1">[Clostridium] innocuum 2959 (iPKB_GCF_964252475_1)</option>
+                    <option value="iPKB_GCF_964252575_1">[Clostridium] innocuum 2959 (iPKB_GCF_964252575_1)</option>
                     <option value="iCN718">Acinetobacter baumannii AYE (iCN718)</option>
                     <option value="iYO844">Bacillus subtilis subsp. subtilis str. 168 (iYO844)</option>
-                    <option value="iRC1080">Chlamydomonas reinhardtii (iRC1080)</option>
                     <option value="iCN900">Clostridioides difficile 630 (iCN900)</option>
-                    <option value="iHN637">Clostridium ljungdahlii DSM 13528 (iHN637)</option>
-                    <option value="iCHOv1_DG44">Cricetulus griseus (iCHOv1_DG44)</option>
-                    <option value="iCHOv1">Cricetulus griseus (iCHOv1)</option>
-                    <option value="iAF1260b">Escherichia coli str. K-12 substr. MG1655 (iAF1260b)</option>
+                    <option value="iECBD_1354">Escherichia coli 'BL21-Gold(DE3)pLysS AG' (iECBD_1354)</option>
+                    <option value="iEC042_1314">Escherichia coli 042 (iEC042_1314)</option>
+                    <option value="iECP_1309">Escherichia coli 536 (iECP_1309)</option>
+                    <option value="iEC55989_1330">Escherichia coli 55989 (iEC55989_1330)</option>
+                    <option value="iECABU_c1320">Escherichia coli ABU 83972 (iECABU_c1320)</option>
+                    <option value="iAPECO1_1312">Escherichia coli APEC O1 (iAPECO1_1312)</option>
+                    <option value="iEC1349_Crooks">Escherichia coli ATCC 8739 (iEC1349_Crooks)</option>
+                    <option value="iEcolC_1368">Escherichia coli ATCC 8739 (iEcolC_1368)</option>
+                    <option value="iECB_1328">Escherichia coli B str. REL606 (iECB_1328)</option>
+                    <option value="iB21_1397">Escherichia coli BL21(DE3) (iB21_1397)</option>
+                    <option value="iEC1356_Bl21DE3">Escherichia coli BL21(DE3) (iEC1356_Bl21DE3)</option>
+                    <option value="iECD_1391">Escherichia coli BL21(DE3) (iECD_1391)</option>
+                    <option value="iBWG_1329">Escherichia coli BW2952 (iBWG_1329)</option>
+                    <option value="iEC1344_C">Escherichia coli C (iEC1344_C)</option>
+                    <option value="ic_1306">Escherichia coli CFT073 (ic_1306)</option>
+                    <option value="iEcDH1_1363">Escherichia coli DH1 (iEcDH1_1363)</option>
+                    <option value="iECDH1ME8569_1439">Escherichia coli DH1 (iECDH1ME8569_1439)</option>
+                    <option value="iEC1368_DH5a">Escherichia coli DH5[alpha] (iEC1368_DH5a)</option>
+                    <option value="iECED1_1282">Escherichia coli ED1a (iECED1_1282)</option>
+                    <option value="iETEC_1333">Escherichia coli ETEC H10407 (iETEC_1333)</option>
+                    <option value="iEcHS_1320">Escherichia coli HS (iEcHS_1320)</option>
+                    <option value="iECIAI1_1343">Escherichia coli IAI1 (iECIAI1_1343)</option>
+                    <option value="iECIAI39_1322">Escherichia coli IAI39 (iECIAI39_1322)</option>
+                    <option value="iECOK1_1307">Escherichia coli IHE3034 (iECOK1_1307)</option>
+                    <option value="iLF82_1304">Escherichia coli LF82 (iLF82_1304)</option>
+                    <option value="iECNA114_1301">Escherichia coli NA114 (iECNA114_1301)</option>
+                    <option value="iECO103_1326">Escherichia coli O103:H2 str. 12009 (iECO103_1326)</option>
+                    <option value="iECO111_1330">Escherichia coli O111:H- str. 11128 (iECO111_1330)</option>
+                    <option value="iE2348C_1286">Escherichia coli O127:H6 str. E2348/69 (iE2348C_1286)</option>
+                    <option value="iEcE24377_1341">Escherichia coli O139:H28 str. E24377A (iEcE24377_1341)</option>
+                    <option value="iECH74115_1262">Escherichia coli O157:H7 str. EC4115 (iECH74115_1262)</option>
+                    <option value="iZ_1308">Escherichia coli O157:H7 str. EDL933 (iZ_1308)</option>
+                    <option value="iECs_1301">Escherichia coli O157:H7 str. Sakai (iECs_1301)</option>
+                    <option value="iECSP_1301">Escherichia coli O157:H7 str. TW14359 (iECSP_1301)</option>
+                    <option value="iECO26_1355">Escherichia coli O26:H11 str. 11368 (iECO26_1355)</option>
+                    <option value="iG2583_1286">Escherichia coli O55:H7 str. CB9615 (iG2583_1286)</option>
+                    <option value="iNRG857_1313">Escherichia coli O83:H1 str. NRG 857C (iNRG857_1313)</option>
+                    <option value="iECS88_1305">Escherichia coli S88 (iECS88_1305)</option>
+                    <option value="iECSE_1348">Escherichia coli SE11 (iECSE_1348)</option>
+                    <option value="iECSF_1327">Escherichia coli SE15 (iECSF_1327)</option>
+                    <option value="iEcSMS35_1347">Escherichia coli SMS-3-5 (iEcSMS35_1347)</option>
+                    <option value="iECDH10B_1368">Escherichia coli str. K-12 substr. DH10B (iECDH10B_1368)</option>
+                    <option value="e_coli_core">Escherichia coli str. K-12 substr. MG1655 (e_coli_core)</option>
                     <option value="iAF1260">Escherichia coli str. K-12 substr. MG1655 (iAF1260)</option>
-                    <option value="iML1515" selected="true">Escherichia coli str. K-12 substr.
-                        MG1655 (iML1515)</option>
+                    <option value="iAF1260b">Escherichia coli str. K-12 substr. MG1655 (iAF1260b)</option>
                     <option value="iJO1366">Escherichia coli str. K-12 substr. MG1655 (iJO1366)</option>
                     <option value="iJR904">Escherichia coli str. K-12 substr. MG1655 (iJR904)</option>
-                    <option value="e_coli_core">Escherichia coli str. K-12 substr. MG1655
-                        (e_coli_core)</option>
+                    <option value="iML1515" selected="true">Escherichia coli str. K-12 substr. MG1655 (iML1515)</option>
+                    <option value="iEC1372_W3110">Escherichia coli str. K-12 substr. W3110 (iEC1372_W3110)</option>
+                    <option value="iY75_1357">Escherichia coli str. K-12 substr. W3110 (iY75_1357)</option>
+                    <option value="iUMN146_1321">Escherichia coli UM146 (iUMN146_1321)</option>
+                    <option value="iECUMN_1333">Escherichia coli UMN026 (iECUMN_1333)</option>
+                    <option value="iUTI89_1310">Escherichia coli UTI89 (iUTI89_1310)</option>
+                    <option value="iEC1364_W">Escherichia coli W (iEC1364_W)</option>
+                    <option value="iECW_1372">Escherichia coli W (iECW_1372)</option>
+                    <option value="iWFL_1372">Escherichia coli W (iWFL_1372)</option>
                     <option value="iAF987">Geobacter metallireducens GS-15 (iAF987)</option>
                     <option value="iIT341">Helicobacter pylori 26695 (iIT341)</option>
-                    <option value="iAT_PLT_636">Homo sapiens (iAT_PLT_636)</option>
-                    <option value="Recon3D">Homo sapiens (Recon3D)</option>
                     <option value="iAB_RBC_283">Homo sapiens (iAB_RBC_283)</option>
+                    <option value="iAT_PLT_636">Homo sapiens (iAT_PLT_636)</option>
                     <option value="RECON1">Homo sapiens (RECON1)</option>
-                    <option value="iYL1228">Klebsiella pneumoniae subsp. pneumoniae MGH 78578
-                        (iYL1228)</option>
-                    <option value="iNF517">Lactococcus lactis subsp. cremoris MG1363 (iNF517)</option>
+                    <option value="iYL1228">Klebsiella pneumoniae subsp. pneumoniae MGH 78578 (iYL1228)</option>
+                    <option value="iNF517">Lactococcus cremoris subsp. cremoris MG1363 (iNF517)</option>
                     <option value="iAF692">Methanosarcina barkeri str. Fusaro (iAF692)</option>
-                    <option value="iMM1415">Mus musculus (iMM1415)</option>
-                    <option value="iNJ661">Mycobacterium tuberculosis H37Rv (iNJ661)</option>
                     <option value="iEK1008">Mycobacterium tuberculosis H37Rv (iEK1008)</option>
-                    <option value="iLB1027_lipid">Phaeodactylum tricornutum CCAP 1055/1
-                        (iLB1027_lipid)</option>
-                    <option value="iAM_Pb448">Plasmodium berghei (iAM_Pb448)</option>
+                    <option value="iNJ661">Mycobacterium tuberculosis H37Rv (iNJ661)</option>
+                    <option value="iLB1027_lipid">Phaeodactylum tricornutum CCAP 1055/1 (iLB1027_lipid)</option>
+                    <option value="iAM_Pb448">Plasmodium berghei ANKA (iAM_Pb448)</option>
                     <option value="iAM_Pc455">Plasmodium cynomolgi strain B (iAM_Pc455)</option>
                     <option value="iAM_Pf480">Plasmodium falciparum 3D7 (iAM_Pf480)</option>
                     <option value="iAM_Pk459">Plasmodium knowlesi strain H (iAM_Pk459)</option>
-                    <option value="iAM_Pv461">Plasmodium vivax Sal-1 (iAM_Pv461)</option>
-                    <option value="iJN746">Pseudomonas putida KT2440 (iJN746)</option>
+                    <option value="iAM_Pv461">Plasmodium vivax (iAM_Pv461)</option>
                     <option value="iJN1463">Pseudomonas putida KT2440 (iJN1463)</option>
-                    <option value="iND750">Saccharomyces cerevisiae S288C (iND750)</option>
+                    <option value="iJN746">Pseudomonas putida KT2440 (iJN746)</option>
                     <option value="iMM904">Saccharomyces cerevisiae S288C (iMM904)</option>
-                    <option value="STM_v1_0">Salmonella enterica subsp. enterica serovar Typhimurium
-                        str. LT2 (STM_v1_0)</option>
-                    <option value="iYS1720">Salmonella pan-reactome (iYS1720)</option>
+                    <option value="iND750">Saccharomyces cerevisiae S288C (iND750)</option>
+                    <option value="STM_v1_0">Salmonella enterica subsp. enterica serovar Typhimurium str. LT2 (STM_v1_0)</option>
+                    <option value="iSbBS512_1146">Shigella boydii CDC 3083-94 (iSbBS512_1146)</option>
+                    <option value="iSBO_1134">Shigella boydii Sb227 (iSBO_1134)</option>
+                    <option value="iSDY_1059">Shigella dysenteriae Sd197 (iSDY_1059)</option>
+                    <option value="iSFxv_1172">Shigella flexneri 2002017 (iSFxv_1172)</option>
+                    <option value="iS_1188">Shigella flexneri 2a str. 2457T (iS_1188)</option>
+                    <option value="iSF_1195">Shigella flexneri 2a str. 301 (iSF_1195)</option>
+                    <option value="iSFV_1184">Shigella flexneri 5 str. 8401 (iSFV_1184)</option>
+                    <option value="iSSON_1240">Shigella sonnei Ss046 (iSSON_1240)</option>
                     <option value="iSB619">Staphylococcus aureus subsp. aureus N315 (iSB619)</option>
-                    <option value="iYS854">Staphylococcus aureus subsp. aureus USA300_TCH1516
-                        (iYS854)</option>
-                    <option value="iJB785">Synechococcus elongatus PCC 7942 (iJB785)</option>
+                    <option value="iYS854">Staphylococcus aureus subsp. aureus USA300_TCH1516 (iYS854)</option>
+                    <option value="iJB785">Synechococcus elongatus PCC 7942 = FACHB-805 (iJB785)</option>
                     <option value="iJN678">Synechocystis sp. PCC 6803 (iJN678)</option>
                     <option value="iSynCJ816">Synechocystis sp. PCC 6803 (iSynCJ816)</option>
-                    <option value="iLJ478">Thermotoga maritima MSB8 (iLJ478)</option>
-                    <option value="iIS312">Trypanosoma cruzi Dm28c (iIS312)</option>
-                    <option value="iIS312_Trypomastigote">Trypanosoma cruzi Dm28c
-                        (iIS312_Trypomastigote)</option>
-                    <option value="iIS312_Epimastigote">Trypanosoma cruzi Dm28c
-                        (iIS312_Epimastigote)</option>
-                    <option value="iIS312_Amastigote">Trypanosoma cruzi Dm28c (iIS312_Amastigote)</option>
+                    <option value="iPC815">Yersinia pestis CO92 (iPC815)</option>
                 </param>
             </when>
         </conditional>
@@ -140,9 +276,14 @@
                 <param name="from_src" value="from_bigg" />
                 <param name="hostid" value="iML1515" />
             </conditional>
-            <output name="model" md5="9bf81d20cab5476700697ded95b716d1" />
+            <output name="model">
+                <assert_contents>
+                    <has_text text="&lt;model metaid=&quot;meta_iML1515&quot; id=&quot;iML1515&quot;" />
+                    <has_text text="R_BIOMASS_Ec_iML1515_core_75p37M" />
+                </assert_contents>
+            </output>
             <output name="taxid_bigg" md5="6b35ad8a1c2b640af4ba738c2f5f876e" />
-            <output name="compartments_bigg" md5="e93a875a2d8efc10a880ae3ac0018236" />
+            <output name="compartments_bigg" md5="d17dcee6d1cf125939aef80ccad7d981" />
             <output name="biomass_bigg" md5="95c0255bd5dd8753c6dde53c0f2958ea" />
         </test>
         <test expect_num_outputs="3">
@@ -216,7 +357,7 @@
 Pick SBML Model
 =================
 
-Download the selected SBML model fromg BiGG database or get statistics from local SBML model.
+Download the selected SBML model from the BiGG Models database (https://bigg.bio) or get statistics from a local SBML model.
     ]]></help>
     <creator>
         <organization name="BioRetroSynth" url="https://github.com/brsynth" />
